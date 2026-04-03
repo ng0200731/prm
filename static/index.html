@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRM — Project Relationship Monitoring</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="sidebar-brand">PRM</div>
+
+    <div class="sidebar-section">
+        <button class="sidebar-item active" data-view="dashboard">Dashboard</button>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-section-title">Create</div>
+        <button class="sidebar-item" data-view="customer-create">Customer</button>
+        <button class="sidebar-item" data-view="project-create">Project</button>
+        <button class="sidebar-item" data-view="teams">Project Team</button>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-section-title">Manage</div>
+        <button class="sidebar-item" data-view="customers">Customers</button>
+        <button class="sidebar-item" data-view="projects">Projects</button>
+        <button class="sidebar-item" data-view="roles">Roles</button>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main" id="main-content">
+    <h1 class="page-title">Loading...</h1>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modal-title">Modal</h2>
+            <button class="modal-close" onclick="Utils.closeModal()">&times;</button>
+        </div>
+        <form id="modal-form">
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="Utils.closeModal()">Cancel</button>
+                <button type="submit" class="btn">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Scripts (order matters) -->
+<script src="/static/js/utils.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/customers.js"></script>
+<script src="/static/js/projects.js"></script>
+<script src="/static/js/teams.js"></script>
+<script src="/static/js/tasks.js"></script>
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,500 @@
+/* PRM — Project Relationship Monitoring
+   Strict black-and-white design. No colors, no shadows, no rounded corners. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-light: #f5f5f5;
+    --gray: #cccccc;
+    --gray-dark: #666666;
+    --sidebar-w: 240px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---- SIDEBAR ---- */
+.sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 24px 16px 8px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    border-bottom: 1px solid var(--gray-dark);
+    padding-bottom: 16px;
+}
+
+.sidebar-section {
+    padding: 16px 0 4px;
+}
+
+.sidebar-section-title {
+    padding: 0 16px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+
+.sidebar-item {
+    display: block;
+    width: 100%;
+    padding: 8px 16px 8px 24px;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.1s;
+}
+
+.sidebar-item:hover {
+    background: var(--gray-dark);
+}
+
+.sidebar-item.active {
+    background: var(--white);
+    color: var(--black);
+    font-weight: 600;
+}
+
+/* ---- MAIN CONTENT ---- */
+.main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 32px;
+    min-height: 100vh;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--black);
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    border: 1px solid var(--black);
+    background: var(--black);
+    color: var(--white);
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s;
+}
+
+.btn:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+.btn-outline {
+    background: var(--white);
+    color: var(--black);
+}
+
+.btn-outline:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.btn-danger {
+    border-color: var(--black);
+    background: var(--white);
+    color: var(--black);
+}
+
+.btn-danger:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+/* ---- TABLES ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid var(--black);
+    font-size: 13px;
+}
+
+th {
+    background: var(--black);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background: var(--gray-light);
+}
+
+tr:hover {
+    background: var(--gray-light);
+}
+
+/* ---- FORMS ---- */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--black);
+    background: var(--white);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-width: 2px;
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* ---- MODAL ---- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 60px;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    background: var(--white);
+    border: 2px solid var(--black);
+    width: 560px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--black);
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0 4px;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--black);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* ---- CARDS ---- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    border: 1px solid var(--black);
+    padding: 20px;
+}
+
+.stat-card .stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-dark);
+}
+
+/* ---- STATUS BADGE ---- */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid var(--black);
+}
+
+.badge-active {
+    background: var(--black);
+    color: var(--white);
+}
+
+.badge-inactive {
+    background: var(--white);
+    color: var(--gray-dark);
+    border-color: var(--gray);
+}
+
+/* ---- TABS ---- */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--black);
+    margin-bottom: 24px;
+}
+
+.tab {
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.tab:hover {
+    background: var(--gray-light);
+}
+
+.tab.active {
+    font-weight: 700;
+    border-bottom-color: var(--black);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ---- PROGRESS BAR ---- */
+.progress-bar {
+    height: 16px;
+    border: 1px solid var(--black);
+    background: var(--white);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--black);
+    transition: width 0.3s;
+}
+
+/* ---- TOAST ---- */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+}
+
+.toast {
+    padding: 12px 20px;
+    margin-bottom: 8px;
+    border: 1px solid var(--black);
+    background: var(--black);
+    color: var(--white);
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.toast.error {
+    background: var(--white);
+    color: var(--black);
+    border-width: 2px;
+}
+
+/* ---- DETAIL HEADER ---- */
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.detail-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.detail-meta {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.detail-meta span {
+    padding-right: 24px;
+    border-right: 1px solid var(--gray);
+}
+
+.detail-meta span:last-child {
+    border-right: none;
+}
+
+/* ---- EMPTY STATE ---- */
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: var(--gray-dark);
+}
+
+.empty-state p {
+    margin-bottom: 16px;
+}
+
+/* ---- TIMELINE ---- */
+.timeline {
+    border-left: 2px solid var(--black);
+    padding-left: 20px;
+    margin-left: 8px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    background: var(--black);
+}
+
+.timeline-item .time {
+    font-size: 11px;
+    color: var(--gray-dark);
+    text-transform: uppercase;
+}
+
+.timeline-item .content {
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+        min-width: 200px;
+    }
+    .main {
+        margin-left: 200px;
+        padding: 16px;
+    }
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
