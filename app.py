@@ -813,6 +813,15 @@ def dashboard():
         "SELECT COUNT(*) AS count FROM projects WHERE is_active = 1 AND risk_level = 'high'"
     )["count"]
 
+    today_tasks = db.query(
+        """SELECT t.name AS task_name, p.name AS project_name
+           FROM tasks t
+           JOIN projects p ON t.project_id = p.id
+           WHERE p.is_active = 1
+             AND date(t.created_at) = date('now')
+           ORDER BY p.name, t.created_at DESC"""
+    )
+
     return {
         "active_projects": active_projects,
         "status_counts": {r["status"]: r["count"] for r in status_counts},
@@ -826,6 +835,7 @@ def dashboard():
         "total_budget": total_budget,
         "total_cost": total_cost,
         "at_risk_projects": at_risk,
+        "today_tasks": today_tasks,
     }
 
 
