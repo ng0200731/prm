@@ -51,6 +51,9 @@ const Dashboard = {
                 </div>
             </div>
 
+            <h2 style="font-size:16px;font-weight:700;margin-bottom:12px">Today's Tasks</h2>
+            ${this.renderTodayTasks(data.today_tasks)}
+
             <h2 style="font-size:16px;font-weight:700;margin-bottom:12px">Project Status</h2>
             ${this.renderStatusBreakdown(data.status_counts)}
 
@@ -73,6 +76,21 @@ const Dashboard = {
         for (const s of statuses) {
             const count = statusCounts[s] || 0;
             html += `<tr><td>${s}</td><td>${count}</td></tr>`;
+        }
+        html += '</tbody></table>';
+        return html;
+    },
+
+    renderTodayTasks(tasks) {
+        if (!tasks.length) {
+            return '<div class="empty-state"><p>No tasks created today</p></div>';
+        }
+        let html = '<table><thead><tr><th>Task</th><th>Project</th></tr></thead><tbody>';
+        for (const t of tasks) {
+            html += `<tr>
+                <td>${Utils.escapeHtml(t.task_name)}</td>
+                <td>${Utils.escapeHtml(t.project_name)}</td>
+            </tr>`;
         }
         html += '</tbody></table>';
         return html;
