@@ -26,6 +26,18 @@ def init_db():
             conn.commit()
         finally:
             conn.close()
+    else:
+        # Run migrations for existing database
+        conn = get_connection()
+        try:
+            # Add caption column to attachments if it doesn't exist
+            cursor = conn.execute("PRAGMA table_info(attachments)")
+            columns = [row[1] for row in cursor.fetchall()]
+            if 'caption' not in columns:
+                conn.execute("ALTER TABLE attachments ADD COLUMN caption TEXT")
+                conn.commit()
+        finally:
+            conn.close()
 
 
 def query(sql, params=()):

@@ -590,7 +590,7 @@ def create_comment(
 @app.get("/api/attachments")
 def list_attachments(entity_type: str = Query(...), entity_id: int = Query(...)):
     return db.query(
-        "SELECT id, entity_type, entity_id, filename, file_size, uploaded_by, created_at FROM attachments WHERE entity_type = ? AND entity_id = ? ORDER BY created_at DESC",
+        "SELECT id, entity_type, entity_id, filename, file_size, uploaded_by, caption, created_at FROM attachments WHERE entity_type = ? AND entity_id = ? ORDER BY created_at DESC",
         (entity_type, entity_id),
     )
 
@@ -601,6 +601,7 @@ def upload_attachment(
     entity_type: str = Form(...),
     entity_id: int = Form(...),
     uploaded_by: str = Form(""),
+    caption: str = Form(""),
     company: str = Form(""),
 ):
     if company.strip():
@@ -610,8 +611,8 @@ def upload_attachment(
         content = file.file.read()
         f.write(content)
     aid = db.execute(
-        "INSERT INTO attachments (entity_type, entity_id, filename, file_path, file_size, uploaded_by) VALUES (?, ?, ?, ?, ?, ?)",
-        (entity_type, entity_id, file.filename, str(dest), len(content), uploaded_by),
+        "INSERT INTO attachments (entity_type, entity_id, filename, file_path, file_size, uploaded_by, caption) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (entity_type, entity_id, file.filename, str(dest), len(content), uploaded_by, caption),
     )
     return {"id": aid, "message": "File uploaded"}
 
@@ -813,13 +814,14 @@ def dashboard():
         "SELECT COUNT(*) AS count FROM projects WHERE is_active = 1 AND risk_level = 'high'"
     )["count"]
 
-    today_tasks = db.query(
-        """SELECT t.name AS task_name, p.name AS project_name
+    recent_tasks = db.query(
+        """SELECT t.name AS task_name, t.status AS task_status, t.created_at AS task_created,
+                  p.name AS project_name
            FROM tasks t
            JOIN projects p ON t.project_id = p.id
            WHERE p.is_active = 1
-             AND date(t.created_at) = date('now')
-           ORDER BY p.name, t.created_at DESC"""
+           ORDER BY t.created_at DESC
+           LIMIT 20"""
     )
 
     return {
@@ -835,7 +837,7 @@ def dashboard():
         "total_budget": total_budget,
         "total_cost": total_cost,
         "at_risk_projects": at_risk,
-        "today_tasks": today_tasks,
+        "recent_tasks": recent_tasks,
     }
 
 

@@ -165,6 +165,7 @@ CREATE TABLE IF NOT EXISTS attachments (
     file_path       TEXT NOT NULL,
     file_size       INTEGER,
     uploaded_by     TEXT,
+    caption         TEXT,
     created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

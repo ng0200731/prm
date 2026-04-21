@@ -249,8 +249,56 @@ const Projects = {
                 </tr>`;
             }
             html += '</tbody></table>';
+
+            // Load and display attachments for all tasks
+            html += '<div id="task-attachments-section"></div>';
         }
         el.innerHTML = html;
+
+        // Fetch attachments for all tasks
+        if (tasks.length) {
+            this.loadTaskAttachments(projectId, tasks);
+        }
+    },
+
+    async loadTaskAttachments(projectId, tasks) {
+        const section = document.getElementById('task-attachments-section');
+        if (!section) return;
+
+        let attHtml = '<h3 style="font-size:14px;font-weight:700;margin:24px 0 8px;border-bottom:1px solid var(--black);padding-bottom:4px">Attachments</h3>';
+        let hasAny = false;
+
+        for (const t of tasks) {
+            try {
+                const attachments = await Utils.api('GET', `/api/attachments?entity_type=task&entity_id=${t.id}`);
+                if (attachments.length) {
+                    hasAny = true;
+                    attHtml += `<div style="margin-bottom:12px">
+                        <div style="font-size:13px;font-weight:600;padding:4px 0">${Utils.escapeHtml(t.name)}</div>`;
+                    for (const a of attachments) {
+                        attHtml += `<div style="display:flex;align-items:center;gap:12px;padding:4px 0 4px 16px;font-size:13px;border-bottom:1px solid var(--gray-light)">
+                            <span>${Utils.escapeHtml(a.filename)}</span>
+                            ${a.caption ? `<span style="color:var(--gray-dark)">— ${Utils.escapeHtml(a.caption)}</span>` : ''}
+                            <span style="color:var(--gray-dark);font-size:11px">${Utils.formatDate(a.created_at)}</span>
+                            <button class="btn btn-sm btn-danger" onclick="Projects.deleteAttachment(${a.id}, ${projectId})" style="margin-left:auto">Del</button>
+                        </div>`;
+                    }
+                    attHtml += '</div>';
+                }
+            } catch (err) { /* skip */ }
+        }
+
+        if (!hasAny) {
+            attHtml += '<div style="font-size:13px;color:var(--gray-dark);padding:8px 0">No attachments</div>';
+        }
+        section.innerHTML = attHtml;
+    },
+
+    async deleteAttachment(attachmentId, projectId) {
+        if (!confirm('Delete this attachment?')) return;
+        await Utils.api('DELETE', `/api/attachments/${attachmentId}`);
+        this.loadTasksTab(projectId);
+        Utils.showToast('Attachment deleted');
     },
 
     // ---- GANTT CHART TAB ----
@@ -358,7 +406,29 @@ const Projects = {
         Utils.openModal('Add Task', html, async (form) => {
             const fd = new FormData(form);
             fd.append('project_id', projectId);
-            await Utils.apiForm(`/api/projects/${projectId}/tasks`, fd);
+
+            // Create the task first
+            const result = await Utils.apiForm(`/api/projects/${projectId}/tasks`, fd);
+            const taskId = result.id;
+
+            // Upload attachment if a file was selected
+            const fileInput = form.querySelector('input[name="attachment_file"]');
+            const captionInput = form.querySelector('input[name="attachment_caption"]');
+
+            if (fileInput && fileInput.files.length > 0) {
+                const attFd = new FormData();
+                attFd.append('file', fileInput.files[0]);
+                attFd.append('entity_type', 'task');
+                attFd.append('entity_id', taskId);
+                attFd.append('caption', captionInput ? captionInput.value : '');
+
+                try {
+                    await Utils.apiForm('/api/attachments', attFd);
+                } catch (err) {
+                    Utils.showToast('Task created, but attachment failed: ' + err.message, 'error');
+                }
+            }
+
             this.loadTasksTab(projectId);
         });
     },
@@ -1040,6 +1110,11 @@ const Tasks = {
             <div class="form-row">
                 <div class="form-group"><label>Estimated Hours</label><input type="number" name="estimated_hours" step="0.5" value="${t.estimated_hours || ''}"></div>
                 <div class="form-group"><label>Actual Hours</label><input type="number" name="actual_hours" step="0.5" value="${t.actual_hours || ''}"></div>
+            </div>
+            <div style="border-top:1px solid var(--black);margin-top:12px;padding-top:12px">
+                <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Attachment</div>
+                <div class="form-group"><label>File</label><input type="file" name="attachment_file"></div>
+                <div class="form-group"><label>Caption</label><input type="text" name="attachment_caption" placeholder="Describe the attachment"></div>
             </div>`;
     }
 };
